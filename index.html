@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konverter Mata Uang</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="blur blur-ungu"></div>
+    <div class="blur blur-biru"></div>
+
+    <main class="halaman">
+      <section class="kotak-utama">
+        <div class="bagian-judul">
+          <p class="teks-kecil">Project Exchange Rate API</p>
+          <h1>Konverter Mata Uang</h1>
+          <p class="deskripsi">
+            Konversi mata uang secara khusus atau lihat nilai tukar satu mata
+            uang terhadap semua mata uang lainnya.
+          </p>
+        </div>
+
+        <div class="pilihan-mode">
+          <button id="tombolConvert" class="tombol-mode aktif" type="button">
+            Convert Khusus
+          </button>
+          <button id="tombolSemua" class="tombol-mode" type="button">
+            Lihat Semua Kurs
+          </button>
+        </div>
+
+        <div class="form-input">
+          <div class="grup-input">
+            <label for="jumlah">Jumlah</label>
+            <input
+              type="number"
+              id="jumlah"
+              placeholder="Contoh: 100"
+              min="0"
+              step="any"
+            />
+          </div>
+
+          <div class="grup-input">
+            <label for="dari">Dari</label>
+            <select id="dari"></select>
+          </div>
+
+          <div class="grup-input" id="bagianTujuan">
+            <label for="ke">Ke</label>
+            <select id="ke"></select>
+          </div>
+        </div>
+
+        <div class="bagian-tombol">
+          <button id="tombolTukar" class="tombol-biasa" type="button">
+            Tukar
+          </button>
+          <button id="tombolProses" class="tombol-utama" type="button">
+            Proses
+          </button>
+        </div>
+
+        <div id="pesan" class="pesan"></div>
+
+        <section id="hasilConvert" class="kotak-hasil sembunyi">
+          <p class="judul-kecil">Hasil Konversi</p>
+          <div id="teksHasil" class="isi-hasil">-</div>
+          <p id="infoKurs" class="info-kurs"></p>
+        </section>
+
+        <section id="hasilSemua" class="kotak-tabel sembunyi">
+          <div class="bagian-atas-tabel">
+            <div>
+              <p class="judul-kecil">Daftar Kurs</p>
+              <h2 id="judulTabel">-</h2>
+            </div>
+
+            <input
+              type="text"
+              id="cariMataUang"
+              class="input-cari"
+              placeholder="Cari kode / nama mata uang..."
+            />
+          </div>
+
+          <div class="pembungkus-tabel">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mata Uang</th>
+                  <th>Nilai Tukar</th>
+                </tr>
+              </thead>
+              <tbody id="isiTabel"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
